@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Structured skill roadmaps, career paths, and technical guidance for B.Tech engineering students.">
+  <title>B.Tech Career Guide – Student Skill Roadmap & Career Guidance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <a href="#results" class="skip-link">Skip to results</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-brand">
+        <img
+          src="{{ url_for('static', filename='images/logo.png') }}"
+          alt="B.Tech Career Guide Logo"
+          class="site-logo"
+        >
+        <div class="header-text">
+          <h1 class="site-title">B.Tech Career Guide <span class="site-subtitle">Student Skill Roadmap &amp; Career Guidance Platform</span></h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <!-- Sidebar Picker Pane -->
+    <aside class="picker-pane">
+      <div class="tabs" role="tablist">
+        <button id="tab-stream" class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-stream" data-mode="stream">Stream</button>
+        <button id="tab-role" class="tab" role="tab" aria-selected="false" aria-controls="panel-role" data-mode="role">Job Role</button>
+      </div>
+
+      <!-- Stream Panel -->
+      <div id="panel-stream" class="panel" role="tabpanel" aria-labelledby="tab-stream" data-mode="stream">
+        <label for="search-stream" class="field-label">Search B.Tech Streams</label>
+        <input type="search" id="search-stream" class="text-input" placeholder="Type to filter the list">
+        <ul id="list-stream" class="option-list"></ul>
+        <div id="empty-stream" class="empty-note" hidden>No Search Results Found</div>
+
+        <div class="custom-box">
+          <label for="custom-stream" class="field-label">Not in the list? Enter your own stream</label>
+          <input type="text" id="custom-stream" class="text-input" placeholder="e.g. Marine Engineering">
+          <button type="button" id="custom-btn-stream" class="btn btn-secondary">Search Custom B.Tech Stream</button>
+        </div>
+      </div>
+
+      <!-- Job Role Panel -->
+      <div id="panel-role" class="panel" role="tabpanel" aria-labelledby="tab-role" data-mode="role" hidden>
+        <label for="search-role" class="field-label">Search Job Roles</label>
+        <input type="search" id="search-role" class="text-input" placeholder="Type to filter the list">
+        <ul id="list-role" class="option-list"></ul>
+        <div id="empty-role" class="empty-note" hidden>No Search Results Found</div>
+
+        <div class="custom-box">
+          <label for="custom-role" class="field-label">Not in the list? Enter your own job role</label>
+          <input type="text" id="custom-role" class="text-input" placeholder="e.g. Site Reliability Engineer">
+          <button type="button" id="custom-btn-role" class="btn btn-secondary">Search Custom Job Role</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Results Area -->
+    <section id="results" class="results-pane" aria-live="polite">
+      <!-- Error Alert -->
+      <div id="alert" class="alert" hidden>
+        <span id="alert-text"></span>
+        <button type="button" id="alert-close" class="alert-close" aria-label="Close error message">&times;</button>
+      </div>
+
+      <!-- Default Placeholder State -->
+      <div id="state-placeholder" class="state">
+        <h2 id="placeholder-title">Pick a stream to explore career roles</h2>
+        <p id="placeholder-text" class="muted">Select your B.Tech stream from the list, or enter your own, to see the job roles it unlocks.</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="state-loading" class="state state-loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text" class="muted">Loading content…</p>
+        <p class="muted small">This usually takes a few seconds.</p>
+      </div>
+
+      <!-- Invalid Input State -->
+      <div id="state-invalid" class="state" hidden>
+        <h2>No Engineering Content Found</h2>
+        <p id="invalid-text" class="muted">We couldn't verify that input. Please try selecting or searching another option.</p>
+      </div>
+
+      <!-- Roadmap View -->
+      <article id="roadmap" class="roadmap" hidden>
+        <div class="roadmap-head">
+          <div>
+            <p id="roadmap-kind" class="roadmap-kind"></p>
+            <h2 id="roadmap-title" class="roadmap-title"></h2>
+            <p id="roadmap-count" class="muted"></p>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="expand-all" class="btn btn-ghost">Expand All</button>
+            <button type="button" id="collapse-all" class="btn btn-ghost">Collapse All</button>
+            <button type="button" id="download-pdf" class="btn btn-primary">Download PDF</button>
+          </div>
+        </div>
+
+        <ul id="skills" class="skills"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 B.Tech Career Guide • Empowering Engineering Students with Skill Roadmaps</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
