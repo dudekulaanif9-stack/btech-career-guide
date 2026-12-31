@@ -264,14 +264,27 @@
   function renderStreamRoles(data) {
     rolesSection.textContent = "";
 
+    const mobileBack = el("button", {
+      className: "mobile-back-btn",
+      text: "← Back",
+      attrs: { type: "button" }
+    });
+    mobileBack.addEventListener("click", () => {
+      if (window.__mobileNav) {
+        window.__mobileNav.goBackTo("stream-list");
+      }
+    });
+
+    const isMobile = window.matchMedia("(max-width: 880px)").matches;
+    const subtitleText = isMobile
+      ? "Explore career opportunities in this stream"
+      : data.roles.length + " career job roles unlocked by this stream — click any role to view its step-by-step skill roadmap";
+
     const header = el("div", { className: "roadmap-head" }, [
       el("div", {}, [
         el("p", { className: "roadmap-kind", text: "B.Tech Stream • Career Paths" }),
         el("h2", { className: "roadmap-title", text: data.stream }),
-        el("p", {
-          className: "muted",
-          text: data.roles.length + " career job roles unlocked by this stream — click any role to view its step-by-step skill roadmap"
-        })
+        el("p", { className: "muted", text: subtitleText })
       ])
     ]);
 
@@ -306,6 +319,7 @@
       grid.appendChild(card);
     });
 
+    rolesSection.appendChild(mobileBack);
     rolesSection.appendChild(header);
     rolesSection.appendChild(grid);
   }
@@ -313,11 +327,13 @@
   function renderRoadmap(roadmap, m, cfg, modeKey) {
     const existingBack = ui.roadmap.querySelector(".back-to-roles-btn");
     if (existingBack) existingBack.remove();
+    const existingMobileBack = ui.roadmap.querySelector(".mobile-back-btn");
+    if (existingMobileBack) existingMobileBack.remove();
 
     if (modeKey === "stream" && m.streamRoles && m.streamRoles.valid) {
       const backBtn = el("button", {
         className: "btn btn-ghost back-to-roles-btn",
-        text: "← Back to " + m.streamRoles.stream + " Job Roles",
+        text: "← Back",
         attrs: { type: "button" }
       });
       backBtn.addEventListener("click", () => {
@@ -325,10 +341,24 @@
         m.selectedRoleTitle = null;
         renderedKey = null;
         render();
+        if (window.__mobileNav) {
+          window.__mobileNav.goBackTo("stream-roles");
+        }
       });
       ui.roadmap.insertBefore(backBtn, ui.roadmap.firstChild);
       ui.roadmapKind.textContent = m.streamRoles.stream + "  •  Target Job Role";
     } else {
+      const mobileBack = el("button", {
+        className: "mobile-back-btn",
+        text: "← Back",
+        attrs: { type: "button" }
+      });
+      mobileBack.addEventListener("click", () => {
+        if (window.__mobileNav) {
+          window.__mobileNav.goBackTo("role-list");
+        }
+      });
+      ui.roadmap.insertBefore(mobileBack, ui.roadmap.firstChild);
       ui.roadmapKind.textContent = cfg.kindLabel;
     }
 
@@ -464,6 +494,9 @@
     state.loadingType = "roles";
     state.pendingTitle = stream;
     renderedKey = null;
+    if (window.__mobileNav) {
+      window.__mobileNav.setView("stream-roles");
+    }
     render();
     scrollResultsOnMobile();
 
@@ -519,12 +552,32 @@
       return;
     }
 
+    // Reuse existing roadmap when re-selecting the same standalone job role
+    const existingModeState = state.modes[modeKey];
+    if (
+      modeKey === "role" &&
+      existingModeState.selected === title &&
+      existingModeState.roadmap &&
+      existingModeState.roadmap.valid
+    ) {
+      hideAlert();
+      if (window.__mobileNav) {
+        window.__mobileNav.setView("role-track");
+      }
+      render();
+      scrollResultsOnMobile();
+      return;
+    }
+
     hideAlert();
     state.loading = true;
     state.loadingMode = modeKey;
     state.loadingType = "roadmap";
     state.pendingTitle = title;
     renderedKey = null;
+    if (window.__mobileNav) {
+      window.__mobileNav.setView(modeKey === "stream" ? "stream-track" : "role-track");
+    }
     render();
     scrollResultsOnMobile();
 
@@ -659,8 +712,111 @@
     ui.collapseAll.addEventListener("click", () => setAllSkills(false));
     ui.download.addEventListener("click", downloadPdf);
 
+    document.addEventListener("mobile:popular-select", (event) => {
+      const detail = event.detail || {};
+      if (detail.type === "stream" && detail.value) {
+        setActiveMode("stream");
+        fetchStreamRoles(detail.value);
+      } else if (detail.type === "role" && detail.value) {
+        setActiveMode("role");
+        generateRoadmap("role", detail.value);
+      }
+    });
+
     render();
   }
 
   init();
+})();
+
+/* === Mobile 5-Screen Navigation Architecture === */
+(function () {
+  "use strict";
+
+  const mobileMQ = window.matchMedia("(max-width: 880px)");
+
+  function syncMobileMode(view) {
+    if (view === "stream-list") {
+      const tabStream = document.getElementById("tab-stream");
+      if (tabStream) tabStream.click();
+    } else if (view === "role-list") {
+      const tabRole = document.getElementById("tab-role");
+      if (tabRole) tabRole.click();
+    }
+  }
+
+  function setMobileView(view, { push = true } = {}) {
+    if (!mobileMQ.matches) {
+      document.body.removeAttribute("data-mobile-view");
+      return;
+    }
+    syncMobileMode(view);
+    const currentView = document.body.getAttribute("data-mobile-view");
+    document.body.setAttribute("data-mobile-view", view);
+    if (push && currentView !== view) {
+      history.pushState({ mobileView: view }, "", window.location.pathname);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function goBackTo(fallbackView) {
+    if (!mobileMQ.matches) return;
+    if (history.length > 1) {
+      history.back();
+    } else {
+      setMobileView(fallbackView, { push: false });
+    }
+  }
+
+  function initMobileHome() {
+    if (!mobileMQ.matches) {
+      document.body.removeAttribute("data-mobile-view");
+      return;
+    }
+    document.body.setAttribute("data-mobile-view", "home");
+    history.replaceState({ mobileView: "home" }, "", window.location.pathname);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  window.__mobileNav = {
+    setView: setMobileView,
+    goBackTo: goBackTo
+  };
+
+  // Screen 1 -> Screen 2 (Stream) / Screen 3 (Job Role), and Back -> Home
+  document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetView = btn.getAttribute("data-mobile-nav");
+      setMobileView(targetView);
+    });
+  });
+
+  // Screen 1 Popular Choices -> Stream goes to intermediate Job Roles screen
+  document.querySelectorAll("[data-popular-type]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const type = btn.getAttribute("data-popular-type");
+      const value = btn.getAttribute("data-popular-value");
+      document.dispatchEvent(
+        new CustomEvent("mobile:popular-select", { detail: { type, value } })
+      );
+    });
+  });
+
+  // Phone/browser back button support
+  window.addEventListener("popstate", (event) => {
+    if (!mobileMQ.matches) return;
+    const view = (event.state && event.state.mobileView) || "home";
+    syncMobileMode(view);
+    document.body.setAttribute("data-mobile-view", view);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  });
+
+  // Re-sync if viewport crosses the 880px breakpoint
+  if (typeof mobileMQ.addEventListener === "function") {
+    mobileMQ.addEventListener("change", initMobileHome);
+  } else {
+    mobileMQ.addListener(initMobileHome);
+  }
+
+  initMobileHome();
 })();

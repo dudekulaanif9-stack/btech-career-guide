@@ -29,6 +29,123 @@
   </header>
 
   <main class="wrap layout">
+    <!-- Mobile Screen 1: Home (hidden on desktop) -->
+    <section id="mobile-home" class="mobile-home" aria-label="Choose Your Path">
+      <div class="mobile-home-head">
+        <h2 class="mobile-home-title">Choose Your Path</h2>
+        <p class="mobile-home-sub">Start with your engineering branch or jump straight to a target career role.</p>
+      </div>
+
+      <div class="mobile-path-cards">
+        <button type="button" class="mobile-path-card" data-mobile-nav="stream-list">
+          <div class="mobile-path-card-body">
+            <span class="mobile-path-card-kicker">Explore by Branch</span>
+            <span class="mobile-path-card-title">Stream</span>
+            <span class="mobile-path-card-desc">Browse B.Tech streams, filter the list, or enter a custom branch.</span>
+          </div>
+          <span class="mobile-path-arrow" aria-hidden="true">&#8250;</span>
+        </button>
+
+        <div class="mobile-or-divider" role="separator" aria-label="or">
+          <span>OR</span>
+        </div>
+
+        <button type="button" class="mobile-path-card" data-mobile-nav="role-list">
+          <div class="mobile-path-card-body">
+            <span class="mobile-path-card-kicker">Explore by Career</span>
+            <span class="mobile-path-card-title">Job Role</span>
+            <span class="mobile-path-card-desc">Search engineering job roles and open a dedicated skill roadmap.</span>
+          </div>
+          <span class="mobile-path-arrow" aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+
+      <div class="mobile-popular">
+        <h3 class="mobile-popular-title">Popular Choices</h3>
+        <div class="mobile-popular-grid">
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="stream"
+            data-popular-value="Computer Science and Engineering (CSE)"
+          >
+            <span class="mobile-popular-badge">Stream</span>
+            <span class="mobile-popular-name">Computer Science &amp; Engineering (CSE)</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="stream"
+            data-popular-value="Artificial Intelligence & Machine Learning (AI & ML)"
+          >
+            <span class="mobile-popular-badge">Stream</span>
+            <span class="mobile-popular-name">AI &amp; Machine Learning (AI &amp; ML)</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="stream"
+            data-popular-value="Data Science"
+          >
+            <span class="mobile-popular-badge">Stream</span>
+            <span class="mobile-popular-name">Data Science</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="stream"
+            data-popular-value="Electronics and Communication Engineering (ECE)"
+          >
+            <span class="mobile-popular-badge">Stream</span>
+            <span class="mobile-popular-name">Electronics &amp; Communication (ECE)</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="role"
+            data-popular-value="Full-Stack Developer"
+          >
+            <span class="mobile-popular-badge">Job Role</span>
+            <span class="mobile-popular-name">Full-Stack Developer</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="role"
+            data-popular-value="Data Analyst"
+          >
+            <span class="mobile-popular-badge">Job Role</span>
+            <span class="mobile-popular-name">Data Analyst</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="role"
+            data-popular-value="Machine Learning Engineer"
+          >
+            <span class="mobile-popular-badge">Job Role</span>
+            <span class="mobile-popular-name">Machine Learning Engineer</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-popular-card"
+            data-popular-type="role"
+            data-popular-value="Cloud Engineer"
+          >
+            <span class="mobile-popular-badge">Job Role</span>
+            <span class="mobile-popular-name">Cloud Engineer</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Sidebar Picker Pane -->
     <aside class="picker-pane">
       <div class="tabs" role="tablist">
@@ -38,6 +155,8 @@
 
       <!-- Stream Panel -->
       <div id="panel-stream" class="panel" role="tabpanel" aria-labelledby="tab-stream" data-mode="stream">
+        <button type="button" class="mobile-back-btn" data-mobile-nav="home">← Back</button>
+        <h2 class="mobile-screen-heading">Stream</h2>
         <label for="search-stream" class="field-label">Search B.Tech Streams</label>
         <input type="search" id="search-stream" class="text-input" placeholder="Type to filter the list">
         <ul id="list-stream" class="option-list"></ul>
@@ -52,6 +171,8 @@
 
       <!-- Job Role Panel -->
       <div id="panel-role" class="panel" role="tabpanel" aria-labelledby="tab-role" data-mode="role" hidden>
+        <button type="button" class="mobile-back-btn" data-mobile-nav="home">← Back</button>
+        <h2 class="mobile-screen-heading">Job Role</h2>
         <label for="search-role" class="field-label">Search Job Roles</label>
         <input type="search" id="search-role" class="text-input" placeholder="Type to filter the list">
         <ul id="list-role" class="option-list"></ul>

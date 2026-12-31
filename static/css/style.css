@@ -136,6 +136,13 @@ body {
   overflow: hidden;
 }
 
+/* Mobile-only screens hidden on desktop */
+.mobile-home,
+.mobile-screen-heading,
+.mobile-back-btn {
+  display: none;
+}
+
 /* Sidebar Picker Pane – fixed in view, scrolls independently if needed */
 .picker-pane {
   background: var(--bg-panel);
@@ -827,5 +834,319 @@ body {
   .toolbar {
     justify-content: flex-start;
     flex-wrap: wrap;
+  }
+
+  /* Mobile Screen 1: Home */
+  body[data-mobile-view="home"] .picker-pane,
+  body[data-mobile-view="home"] .results-pane {
+    display: none;
+  }
+
+  body[data-mobile-view="home"] .mobile-home {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .mobile-home-head {
+    padding-top: 4px;
+  }
+
+  .mobile-home-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .mobile-home-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .mobile-path-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mobile-path-card {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+  }
+
+  .mobile-path-card:active,
+  .mobile-path-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(59, 130, 246, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .mobile-path-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .mobile-path-card-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+  }
+
+  .mobile-path-card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .mobile-path-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .mobile-path-arrow {
+    flex-shrink: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+
+  .mobile-or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-or-divider::before,
+  .mobile-or-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .mobile-popular {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-popular-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .mobile-popular-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .mobile-popular-card {
+    text-align: left;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: var(--transition);
+  }
+
+  .mobile-popular-card:active,
+  .mobile-popular-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-primary);
+  }
+
+  .mobile-popular-badge {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 2px 8px;
+    border-radius: 50px;
+  }
+
+  .mobile-popular-name {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  /* Mobile Back Link (Screens 2, 3 & 4) */
+  .mobile-back-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 10px;
+    color: #60a5fa;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .mobile-back-btn:hover,
+  .mobile-back-btn:active {
+    color: #93c5fd;
+    transform: translateX(-2px);
+  }
+
+  /* Mobile Selection Headings (Screens 2 & 3) */
+  .mobile-screen-heading {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  /* Remove extra spacing between header divider and selection heading */
+  body[data-mobile-view="stream-list"] .layout,
+  body[data-mobile-view="role-list"] .layout {
+    padding-top: 14px;
+  }
+
+  body[data-mobile-view="stream-list"] .picker-pane,
+  body[data-mobile-view="role-list"] .picker-pane {
+    padding-top: 16px;
+  }
+
+  /* Mobile Screen 2: Select Stream – show only Stream heading, search, and list */
+  body[data-mobile-view="stream-list"] .results-pane,
+  body[data-mobile-view="stream-list"] .picker-pane .tabs,
+  body[data-mobile-view="stream-list"] #panel-role {
+    display: none;
+  }
+
+  body[data-mobile-view="stream-list"] #panel-stream {
+    display: flex;
+  }
+
+  /* Mobile Screen 3: Select Job Role – show only Job Role heading, search, and list */
+  body[data-mobile-view="role-list"] .results-pane,
+  body[data-mobile-view="role-list"] .picker-pane .tabs,
+  body[data-mobile-view="role-list"] #panel-stream {
+    display: none;
+  }
+
+  body[data-mobile-view="role-list"] #panel-role {
+    display: flex;
+  }
+
+  /* Mobile Screen 4: Job Roles under Selected Stream */
+  body[data-mobile-view="stream-roles"] .mobile-home,
+  body[data-mobile-view="stream-roles"] .picker-pane,
+  body[data-mobile-view="stream-roles"] #roadmap {
+    display: none;
+  }
+
+  body[data-mobile-view="stream-roles"] .layout {
+    padding-top: 14px;
+  }
+
+  body[data-mobile-view="stream-roles"] .results-pane {
+    display: flex;
+  }
+
+  body[data-mobile-view="stream-roles"] .roles-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  body[data-mobile-view="stream-roles"] .role-card {
+    width: 100%;
+    padding: 18px;
+  }
+
+  /* Mobile Screens 5 & 6: Skill Track views (Stream Role & Standalone Role) */
+  body[data-mobile-view="stream-track"] .mobile-home,
+  body[data-mobile-view="stream-track"] .picker-pane,
+  body[data-mobile-view="stream-track"] #stream-roles,
+  body[data-mobile-view="role-track"] .mobile-home,
+  body[data-mobile-view="role-track"] .picker-pane,
+  body[data-mobile-view="role-track"] #stream-roles {
+    display: none;
+  }
+
+  body[data-mobile-view="stream-track"] .layout,
+  body[data-mobile-view="role-track"] .layout {
+    padding-top: 14px;
+  }
+
+  body[data-mobile-view="stream-track"] .results-pane,
+  body[data-mobile-view="role-track"] .results-pane {
+    display: flex;
+  }
+
+  /* Match Back button style on Skill Track screen on mobile */
+  body[data-mobile-view="stream-track"] .back-to-roles-btn,
+  body[data-mobile-view="role-track"] .back-to-roles-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 10px;
+    color: #60a5fa;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  body[data-mobile-view="stream-track"] .back-to-roles-btn:hover,
+  body[data-mobile-view="stream-track"] .back-to-roles-btn:active,
+  body[data-mobile-view="role-track"] .back-to-roles-btn:hover,
+  body[data-mobile-view="role-track"] .back-to-roles-btn:active {
+    background: transparent;
+    color: #93c5fd;
+    transform: translateX(-2px);
   }
 }
