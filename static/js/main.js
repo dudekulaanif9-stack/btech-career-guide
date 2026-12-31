@@ -133,13 +133,14 @@
     ui.alertText.textContent = "";
   }
 
-  // ---- Picker lists & local search --------------------------------------
+  // ---- Picker lists & unified search ------------------------------------
   function renderList(modeKey) {
     const cfg = MODES[modeKey];
     const m = state.modes[modeKey];
     const list = $("list-" + modeKey);
     const empty = $("empty-" + modeKey);
-    const query = m.query.trim().toLowerCase();
+    const rawQuery = m.query.replace(/\s+/g, " ").trim();
+    const query = rawQuery.toLowerCase();
     const matches = cfg.items.filter((item) => item.toLowerCase().includes(query));
 
     list.textContent = "";
@@ -161,13 +162,35 @@
     });
 
     list.hidden = matches.length === 0;
-    empty.hidden = matches.length !== 0;
+
+    empty.textContent = "";
+    if (matches.length === 0 && rawQuery) {
+      const label = modeKey === "stream"
+        ? "Search \"" + rawQuery + "\" as a custom B.Tech stream →"
+        : "Generate roadmap for \"" + rawQuery + "\" →";
+      const customBtn = el("button", {
+        className: "custom-entry-btn",
+        text: label,
+        attrs: { type: "button" }
+      });
+      customBtn.disabled = state.loading;
+      customBtn.addEventListener("click", () => {
+        if (modeKey === "stream") {
+          fetchStreamRoles(rawQuery);
+        } else {
+          generateRoadmap("role", rawQuery);
+        }
+      });
+      empty.appendChild(customBtn);
+      empty.hidden = false;
+    } else {
+      empty.hidden = true;
+    }
   }
 
   function updateControls() {
-    document.querySelectorAll(".option-btn").forEach((b) => { b.disabled = state.loading; });
-    Object.keys(MODES).forEach((modeKey) => {
-      $("custom-btn-" + modeKey).disabled = state.loading;
+    document.querySelectorAll(".option-btn, .custom-entry-btn").forEach((b) => {
+      b.disabled = state.loading;
     });
     ui.download.disabled = state.loading || state.pdfBusy;
     ui.download.textContent = state.pdfBusy ? "Preparing PDF…" : "Download PDF";
@@ -683,7 +706,6 @@
 
     Object.keys(MODES).forEach((modeKey) => {
       const search = $("search-" + modeKey);
-      const custom = $("custom-" + modeKey);
 
       search.addEventListener("input", () => {
         state.modes[modeKey].query = search.value;
@@ -691,18 +713,34 @@
         updateControls();
       });
 
-      const submitCustom = () => {
-        if (modeKey === "stream") {
-          fetchStreamRoles(custom.value);
-        } else {
-          generateRoadmap("role", custom.value);
+      search.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        if (state.loading) return;
+
+        const rawQuery = search.value.replace(/\s+/g, " ").trim();
+        if (!rawQuery) return;
+
+        const lower = rawQuery.toLowerCase();
+        const items = MODES[modeKey].items;
+        const exactMatch = items.find((item) => item.toLowerCase() === lower);
+
+        if (exactMatch) {
+          if (modeKey === "stream") {
+            fetchStreamRoles(exactMatch);
+          } else {
+            generateRoadmap("role", exactMatch);
+          }
+          return;
         }
-      };
-      $("custom-btn-" + modeKey).addEventListener("click", submitCustom);
-      custom.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          submitCustom();
+
+        const hasPartialMatch = items.some((item) => item.toLowerCase().includes(lower));
+        if (!hasPartialMatch) {
+          if (modeKey === "stream") {
+            fetchStreamRoles(rawQuery);
+          } else {
+            generateRoadmap("role", rawQuery);
+          }
         }
       });
     });
